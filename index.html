@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAP Configuration Guide</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <main class="main-container">
+        <!-- Sticky Left Panel -->
+        <div class="sticky-panel">
+            <div class="visual-container">
+                <div class="step-badge" id="step-badge">1</div>
+                <div class="image-wrapper" id="sticky-image-wrapper">
+                    <img src="" alt="Step Image" id="sticky-image" class="active">
+                </div>
+                <div class="image-caption" id="sticky-caption"></div>
+            </div>
+        </div>
+
+        <!-- Scrollable Right Panel -->
+        <div class="scroll-panel" id="scroll-content">
+            <!-- Content will be injected here by JS -->
+        </div>
+    </main>
+
+    <!-- Lightbox Overlay -->
+    <div id="lightbox" class="lightbox">
+        <img id="lightbox-image" src="" alt="Expanded View">
+    </div>
+
+    <script src="content.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

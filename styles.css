@@ -1,0 +1,494 @@
+/* ===============================================
+   Awake Agency Inspired Design System
+   =============================================== */
+
+:root {
+    /* Colors */
+    --color-bg: #fafafa;
+    --color-surface: #ffffff;
+    --color-text-primary: #0a0a0a;
+    --color-text-secondary: #666666;
+    --color-border: #e8e8e8;
+    --color-accent: #000000;
+
+    /* Typography */
+    --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-black: 800;
+
+    /* Spacing */
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 1.5rem;
+    --space-lg: 2rem;
+    --space-xl: 3rem;
+    --space-2xl: 4rem;
+    --space-3xl: 6rem;
+
+    /* Border Radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-pill: 100px;
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 24px 64px rgba(0, 0, 0, 0.12);
+
+    /* Transitions */
+    --transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===============================================
+   Reset & Base Styles
+   =============================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: var(--font-primary);
+    background: var(--color-bg);
+    color: var(--color-text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ===============================================
+   Layout - Split Panel Design
+   =============================================== */
+
+.main-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sticky Left Panel - Gray Background */
+.sticky-panel {
+    width: 50%;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-2xl);
+    background: #e8e8e8;
+    /* Gray background */
+    border-right: 1px solid var(--color-border);
+}
+
+.visual-container {
+    width: 100%;
+    max-width: 100%;
+    /* Use full width of panel */
+    height: 400px;
+    /* Match card height exactly */
+    background: #f5f5f5;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    position: relative;
+    box-shadow: var(--shadow-lg);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+    height: 400px;
+    /* Match card height exactly */
+    max-width: 100%;
+    /* Use full width of panel */
+}
+
+.visual-container:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-hover);
+}
+
+/* Decorative Background Letter */
+.visual-container::before {
+    content: 'S';
+    position: absolute;
+    font-size: 25rem;
+    /* Reduced size to fit smaller container */
+    font-weight: var(--font-weight-black);
+    color: rgba(0, 0, 0, 0.02);
+    z-index: 0;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    line-height: 1;
+    font-family: var(--font-primary);
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Step Badge */
+.step-badge {
+    position: absolute;
+    top: var(--space-lg);
+    left: var(--space-lg);
+    background: var(--color-accent);
+    color: white;
+    padding: 0.625rem 1.25rem;
+    border-radius: var(--radius-pill);
+    font-weight: var(--font-weight-semibold);
+    font-size: 0.875rem;
+    z-index: 10;
+    letter-spacing: 0.02em;
+}
+
+/* Image Wrapper */
+.image-wrapper {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+#sticky-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+#sticky-image.active {
+    opacity: 1;
+}
+
+/* Image Caption */
+.image-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    color: var(--color-text-primary);
+    padding: var(--space-md);
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: var(--font-weight-medium);
+    transform: translateY(100%);
+    opacity: 0;
+    transition: var(--transition-base);
+    border-top: 1px solid var(--color-border);
+    z-index: 2;
+}
+
+.visual-container:hover .image-caption {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* ===============================================
+   Scrollable Right Panel
+   =============================================== */
+
+.scroll-panel {
+    width: 50%;
+    padding: var(--space-3xl) var(--space-2xl);
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+/* Section Header */
+.section-header {
+    margin-bottom: var(--space-2xl);
+    padding-bottom: var(--space-xl);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.section-title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: var(--font-weight-black);
+    color: var(--color-text-primary);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: var(--space-sm);
+}
+
+/* ===============================================
+   Card Component - Text Only with Expansion
+   =============================================== */
+
+.step-card {
+    background: rgba(255, 255, 255, 0.6);
+    /* Glassmorphism - semi-transparent */
+    backdrop-filter: blur(12px);
+    /* Glassmorphism - blur effect */
+    -webkit-backdrop-filter: blur(12px);
+    /* Safari support */
+    border-radius: var(--radius-md);
+    margin-bottom: 0.75rem;
+    /* Reduced from 1rem to bring cards closer */
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    /* Lighter border for glass effect */
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Card Content - Smaller */
+.card-content {
+    position: relative;
+    padding: var(--space-md);
+    /* Reduced from var(--space-lg) = 24px to 16px */
+    width: 100%;
+}
+
+/* Expansion Animation - Hovered Card Grows */
+.step-card:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(0, 0, 0, 0.15);
+    z-index: 10;
+}
+
+/* Siblings Get Blur Effect */
+.scroll-panel:hover .step-card:not(:hover) {
+    transform: scale(0.95);
+    opacity: 0.6;
+    filter: blur(3px);
+    /* Add blur to non-hovered cards */
+}
+
+/* Active State */
+.step-card.active {
+    border-color: rgba(0, 0, 0, 0.12);
+    box-shadow: var(--shadow-md);
+}
+
+/* Step Number - Pill Tag Style */
+.step-number {
+    display: inline-flex;
+    align-items: center;
+    background: #f5f5f5;
+    color: var(--color-text-primary);
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-pill);
+    margin-bottom: var(--space-md);
+    transition: var(--transition-base);
+}
+
+.step-card:hover .step-number {
+    background: var(--color-accent);
+    color: white;
+    transform: translateY(-3px) scale(1.05);
+    /* Lift + scale */
+}
+
+/* Card Title */
+.step-title {
+    font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-primary);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: var(--space-md);
+    transition: var(--transition-base);
+}
+
+.step-card:hover .step-title {
+    color: var(--color-accent);
+    transform: translateY(-2px);
+    /* Slight lift */
+}
+
+/* Card Description */
+.step-desc {
+    font-size: 0.95rem;
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+    font-weight: var(--font-weight-regular);
+    transition: var(--transition-base);
+}
+
+.step-card:hover .step-desc {
+    transform: translateY(-2px);
+    /* Slight lift */
+    opacity: 0.9;
+}
+
+/* ===============================================
+   Lightbox
+   =============================================== */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    backdrop-filter: blur(8px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.lightbox.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#lightbox-image {
+    max-height: 90vh;
+    max-width: 90vw;
+    border-radius: var(--radius-md);
+    box-shadow: 0 24px 96px rgba(0, 0, 0, 0.4);
+    transform: scale(0.95);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.lightbox.active #lightbox-image {
+    transform: scale(1);
+}
+
+/* ===============================================
+   Responsive Design
+   =============================================== */
+
+@media (max-width: 1024px) {
+    .scroll-panel {
+        padding: var(--space-2xl) var(--space-lg);
+    }
+
+    .sticky-panel {
+        padding: var(--space-xl);
+    }
+}
+
+@media (max-width: 768px) {
+    .main-container {
+        flex-direction: column;
+    }
+
+    .sticky-panel {
+        width: 100%;
+        height: 60vh;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid var(--color-border);
+        padding: var(--space-lg);
+    }
+
+    .visual-container {
+        max-width: 100%;
+        aspect-ratio: 16/9;
+    }
+
+    .visual-container::before {
+        font-size: 20rem;
+    }
+
+    .scroll-panel {
+        width: 100%;
+        padding: var(--space-xl) var(--space-md);
+    }
+
+    .step-card {
+        padding: var(--space-lg);
+        margin-bottom: var(--space-md);
+    }
+
+    .section-header {
+        margin-bottom: var(--space-xl);
+        padding-bottom: var(--space-lg);
+    }
+}
+
+@media (max-width: 480px) {
+    :root {
+        --space-3xl: 3rem;
+        --space-2xl: 2rem;
+    }
+
+    .sticky-panel {
+        height: 50vh;
+        padding: var(--space-md);
+    }
+
+    .step-badge {
+        top: var(--space-md);
+        left: var(--space-md);
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+    }
+
+    .scroll-panel {
+        padding: var(--space-lg) var(--space-sm);
+    }
+
+    .step-card {
+        padding: var(--space-md);
+    }
+}
+
+/* ===============================================
+   Accessibility & Polish
+   =============================================== */
+
+/* Focus Styles */
+.step-card:focus-visible,
+.visual-container:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+}
+
+/* Smooth Scrolling with Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .sticky-panel {
+        display: none;
+    }
+
+    .scroll-panel {
+        width: 100%;
+    }
+
+    .step-card {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid var(--color-border);
+    }
+}
